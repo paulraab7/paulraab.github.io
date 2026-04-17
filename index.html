@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paul Raab Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Geist+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f3ef;
+      --ink: #1a1916;
+      --muted: #8a8880;
+      --border: rgba(26,25,22,0.12);
+      --hover-overlay: rgba(26,25,22,0.04);
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 2rem 2.5rem 1.5rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .nav-name {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Geist Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 4rem 2.5rem 2rem;
+    }
+
+    .hero h1 {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.1;
+      color: var(--ink);
+      max-width: 600px;
+    }
+
+    .hero-sub {
+      font-family: 'Geist Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+
+    /* ── GRID ── */
+    .grid-section {
+      padding: 2rem 2.5rem 5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 0.5px solid var(--border);
+    }
+
+    .album {
+      background: var(--bg);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .album img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  filter 0.4s ease;
+      filter: saturate(0.92);
+    }
+
+    .album:hover img {
+      transform: scale(1.03);
+      filter: saturate(1.05);
+    }
+
+    .album-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2.5rem 1rem 0.9rem;
+      background: linear-gradient(to top, rgba(20,18,14,0.72) 0%, transparent 100%);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .album:hover .album-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .album-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      color: #f5f3ef;
+      display: block;
+      line-height: 1.3;
+    }
+
+    .album-year {
+      font-family: 'Geist Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: rgba(245,243,239,0.6);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Always-visible label variant for below-image layout */
+    .album-below {
+      aspect-ratio: unset;
+    }
+
+    .album-below img {
+      aspect-ratio: 4/3;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .album-below .album-label {
+      position: static;
+      background: none;
+      opacity: 1;
+      transform: none;
+      padding: 0.7rem 0.1rem 0.5rem;
+    }
+
+    .album-below .album-title {
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+
+    .album-below .album-year {
+      color: var(--muted);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-family: 'Geist Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid .album {
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .grid .album:nth-child(1)  { animation-delay: 0.05s; }
+    .grid .album:nth-child(2)  { animation-delay: 0.10s; }
+    .grid .album:nth-child(3)  { animation-delay: 0.15s; }
+    .grid .album:nth-child(4)  { animation-delay: 0.20s; }
+    .grid .album:nth-child(5)  { animation-delay: 0.25s; }
+    .grid .album:nth-child(6)  { animation-delay: 0.30s; }
+    .grid .album:nth-child(7)  { animation-delay: 0.35s; }
+    .grid .album:nth-child(8)  { animation-delay: 0.40s; }
+    .grid .album:nth-child(9)  { animation-delay: 0.45s; }
+    .grid .album:nth-child(10) { animation-delay: 0.50s; }
+    .grid .album:nth-child(11) { animation-delay: 0.55s; }
+    .grid .album:nth-child(12) { animation-delay: 0.60s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav { padding: 1.25rem 1.25rem 1rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero { padding: 2.5rem 1.25rem 1.5rem; }
+      .grid-section { padding: 1.5rem 1.25rem 3rem; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      footer { padding: 1.25rem; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-name" href="index.html">paul raab</a>
+    <ul class="nav-links">
+      <li><a href="index.html">projects</a></li>
+      <li><a href="senior-portraits.html">senior portraits</a></li>
+      <li><a href="about.html">about</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1>Hi, I'm Paul Raab.</h1>
+    <p class="hero-sub">photography</p>
+  </section>
+
+  <section class="grid-section">
+    <div class="grid">
+
+      <!-- Each album: replace href with album-name.html, src with your cover image URL -->
+
+      <a class="album" href="austria-antonias-wedding.html">
+        <img src="https://cdn.myportfolio.com/26d31c209254329a850dbb9469d27c24/2e8184de-07d7-47f8-97f2-9db0ccfc2feb_rwc_215x0x1532x1149x32.jpg?h=81beced89987c121832bf9380fd52bfa" alt="wedding! austria!" loading="lazy" />
+        <div class="album-label">
+          <span class="album-title">wedding! austria!</span>
+          <span class="album-year">2025</span>
+        </div>
+      </a>
+
+      <a class="album" href="mallorca.html">
+        <img src="https://cdn.myportfolio.com/26d31c209254329a850dbb9469d27c24/4ac9a966-e7b8-46e7-af18-32445914cafd_rwc_166x0x1589x1192x32.jpg?h=4fdf31c83adf6809b5649a3a68d9200e" alt="mallorca." loading="lazy" />
+        <div class="album-label">
+          <span class="album-title">mallorca.</span>
+          <span class="album-year">2025</span>
+        </div>
+      </a>
+
+      <a class="album" href="europe-2024.html">
+        <img src="https://cdn.myportfolio.com/26d31c209254329a850dbb9469d27c24/c3ccd670-feb6-4a6f-a25d-1b793b1c65cd_rwc_162x0x1697x1272x32.jpg?h=bd4a4ee4d42d4b76ea2b4b558f5cfbf5" alt="europe, 2024." loading="lazy" />
+        <div class="album-label">
+          <span class="album-title">europe, 2024.</span>
+          <span class="album-year">2024</span>
+        </div>
+      </a>
+
+      <a class="album" href="shenandoah-valley.html">
+        <img src="https://cdn.myportfolio.com/26d31c209254329a850dbb9469d27c24/8537c5b7-55dd-4ed1-be35-282fb36e7b59_rwc_177x0x1697x1272x32.jpg?h=180bab9b361b040c59f90f689e1e408d" alt="shenandoah valley." loading="lazy" />
+        <div class="album-label">
+          <span class="album-title">shenandoah valley.</span>
+          <span class="album-year">2024</span>
+        </div>
+      </a>
+
+      <a class="album" href="chicago.html">
+        <img src="https://cdn.myportfolio.com/26d31c209254329a850dbb9469d27c24/0f134427-b432-4d21-bf46-e8b61c7a33b0_rwc_72x0x1774x1331x32.jpg?h=66c3943f942008ca59d7eafab46c85d9" alt="chicago." loading="lazy" />
+        <div class="album-label">
+          <span class="album-title">chicago.</span>
+          <span class="album-year">2024</span>
+        </div>
+      </a>
+
+      <a class="album" href="twentythree-on-thirtyfive-mm.html">
+        <img src="https://cdn.myportfolio.com/26d31c209254329a850dbb9469d27c24/fc409dc6-d302-4bd7-a8f7-5abd3f692c3a_rwc_216x0x1697x1272x32.jpg?h=51b8a61cc8b7e4deb88dc6315b690ad5" alt="twentythree on thirtyfive mm." loading="lazy" />
+        <div class="album-label">
+          <span class="album-title">twentythree on thirtyfive mm.</span>
+          <span class="album-year">2023</span>
+        </div>
+      </a>
+
+      <a class="album" href="summer-2022-on-film.html">
+        <img src="https://cdn.myportfolio.com/26d31c209254329a850dbb9469d27c24/d1cad2cc-ad46-4f13-a3d4-65b4764695d1_carw_4x3x32.jpg?h=72edff44970a1aa03f989fdf26fd2feb" alt="summer 2022 on film" loading="lazy" />
+        <div class="album-label">
+          <span class="album-title">summer 2022 on film</span>
+          <span class="album-year">2022</span>
+        </div>
+      </a>
+
+      <a class="album" href="a-quick-trip-home.html">
+        <img src="https://cdn.myportfolio.com/26d31c209254329a850dbb9469d27c24/36a38f89-d916-4c5f-8fed-7a1d88b01a9d_rwc_33x0x1858x1394x32.jpg?h=e76603918e2e83103e7d6d3a93f195b8" alt="a quick trip home" loading="lazy" />
+        <div class="album-label">
+          <span class="album-title">a quick trip home</span>
+          <span class="album-year">2022</span>
+        </div>
+      </a>
+
+      <a class="album" href="summer-2020.html">
+        <img src="https://cdn.myportfolio.com/26d31c209254329a850dbb9469d27c24/ae361a02-8c31-4d2e-be4f-16810f03b0ec_rwc_61x0x1697x1272x32.jpg?h=a1056f2ce85b1dfd420f2632d4adaec2" alt="summer 2020 on film" loading="lazy" />
+        <div class="album-label">
+          <span class="album-title">summer 2020 on film</span>
+          <span class="album-year">2020</span>
+        </div>
+      </a>
+
+      <a class="album" href="detroit-from-above.html">
+        <img src="https://cdn.myportfolio.com/26d31c209254329a850dbb9469d27c24/4275255a-827d-4fe7-a0cc-ee5832f9348a_rwc_265x0x3407x2553x32.jpg?h=de39df722f013c0bb63b05e0f9460c6a" alt="detroit from above" loading="lazy" />
+        <div class="album-label">
+          <span class="album-title">detroit from above</span>
+          <span class="album-year">2019</span>
+        </div>
+      </a>
+
+      <a class="album" href="boys-trips.html">
+        <img src="https://cdn.myportfolio.com/26d31c209254329a850dbb9469d27c24/c3e4c1a0-d08f-4776-b983-55b6312c6814_rwc_53x0x3723x2790x32.jpg?h=fd06a814c2fedcfacea28ae2271a6e96" alt="boys' trips" loading="lazy" />
+        <div class="album-label">
+          <span class="album-title">boys' trips</span>
+          <span class="album-year">2019</span>
+        </div>
+      </a>
+
+      <a class="album" href="lee-plaza-hotel.html">
+        <img src="https://cdn.myportfolio.com/26d31c209254329a850dbb9469d27c24/6baf4558b2db00ba1dc72aa2d3b8fa27902261d4468fd1fd64ca4e955f5cc61061e32f87b1792b80_carw_4x3x32.jpg?h=c799586687f57ef414ba9b07198f1b9d" alt="lee plaza hotel" loading="lazy" />
+        <div class="album-label">
+          <span class="album-title">lee plaza hotel</span>
+          <span class="album-year">2017</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 paul raab</p>
+    <p>paulraab.com</p>
+  </footer>
+
+</body>
+</html>
